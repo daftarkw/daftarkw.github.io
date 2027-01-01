@@ -9,27 +9,32 @@
 </head>
 <body class="sol">
 <header class="top">
-  <nav><a class="brand" href="./">دفتر كو</a><a id="back" href="./">كل الصفوف</a></nav>
+  <nav><a class="brand" href="./">دفتر كو</a></nav>
   <h1 id="h">حلول الكتاب</h1>
 </header>
 <div class="sadu" aria-hidden="true"></div>
-<main><nav id="lessons" class="chips" aria-label="الدروس"></nav><p class="controls"><a id="pdf" class="btn" download>تحميل حل الدرس PDF</a></p><article id="view"></article></main>
+<main><nav id="path" class="path" aria-label="مكانك في الموقع"></nav><p id="print" class="controls" hidden><a id="pdf" class="btn" download>تحميل PDF للطباعة</a></p><article id="view"></article></main>
 <script type="module">
 import { math } from "./math.js";
 const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
-const book = params.get("b") ?? "", n = Number(params.get("l") ?? 1);
+const book = params.get("b") ?? "", n = Number(params.get("l"));
 try {
   if (!/^[a-z]+-\d+$/.test(book)) throw new Error("كتاب غير معروف");
   const r = await fetch(`solutions/${book}.json`);
   if (!r.ok) throw new Error(r.status);
-  const d = await r.json(), lesson = d.lessons[n - 1] ?? d.lessons[0], at = d.lessons.indexOf(lesson) + 1;
-  const name = `حل ${d.subject}، الصف ${d.grade}، ${d.term}`;
-  document.title = `${lesson.title} - ${name}`;
+  const d = await r.json(), lesson = d.lessons[n - 1];
+  const name = `حل ${d.subject}، الصف ${d.grade}، ${d.term}`, up = `./#${d.gradeId}`, subject = `${up}/${encodeURIComponent(d.subject)}`;
+  document.title = lesson ? `${lesson.title} - ${name}` : name;
   $("h").textContent = name;
-  $("back").href = `./#${d.gradeId}/${encodeURIComponent(d.subject)}`;
-  $("pdf").href = `solutions/${book}-${at}.pdf`;
-  $("lessons").innerHTML = d.lessons.map((l, i) => `<a href="?b=${book}&l=${i + 1}"${i + 1 === at ? ' aria-current="page"' : ""}><span>${math(l.title)}</span></a>`).join("");
-  $("view").innerHTML = `<h2><span>${math(lesson.title)}</span><small>${name}</small></h2><div class="cols">${lesson.parts.map((p) => `${p.head ? `<h3>${math(p.head)}</h3>` : ""}${p.items.map(([num, ...rows]) => `<div class="q">${num ? `<b>${math(num)}</b>` : ""}<div>${rows.map((s) => `<p>${math(s)}</p>`).join("")}</div></div>`).join("")}`).join("")}</div>`;
+  $("path").innerHTML = `<a href="./">كل الصفوف</a><a href="${up}">الصف ${d.grade}</a><a href="${subject}">${d.subject}</a>${lesson ? `<a href="?b=${book}">حل التمارين</a>` : ""}`;
+  $("print").hidden = !lesson;
+  $("pdf").href = `solutions/${book}-${n}.pdf`;
+  // ما بين نجمتين هو الجواب النهائي
+  const step = (t) => t.split("*").map((x, i) => i % 2 ? `<strong class="fin">${math(x)}</strong>` : math(x)).join("");
+  const answer = ([sub, first, ...rest]) => `<div class="a"><p>${sub ? `<span class="ask">${math(sub)}</span>${/^[=*]/.test(first) ? " " : "</p><p>"}` : ""}${step(first)}</p>${rest.map((t) => `<p>${step(t)}</p>`).join("")}</div>`;
+  $("view").innerHTML = lesson ? `<h2><span>${math(lesson.title)}</span><small>${math(name)}</small></h2><div class="cols">${lesson.parts.map((p) => `${p.head ? `<h3>${math(p.head)}</h3>` : ""}${p.items.map((it) =>
+    `<section><h4>${it.n ? `<b>${math(it.n)}</b>` : ""}<span>${math(it.q)}</span></h4>${it.a.map(answer).join("")}</section>`).join("")}`).join("")}</div>`
+    : `<ul class="files">${d.lessons.map((l, i) => `<li><a class="name" href="?b=${book}&l=${i + 1}">${math(l.title)}</a><a class="act" href="solutions/${book}-${i + 1}.pdf" download>تحميل PDF</a></li>`).join("")}</ul>`;
 } catch (err) {
   console.error(err);
   $("view").innerHTML = '<h2>تعذّر فتح الحل</h2><p><a href="./">ارجع للصفحة الرئيسية واختر الصف والمادة</a></p>';
