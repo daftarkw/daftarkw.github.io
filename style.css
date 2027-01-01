@@ -1,7 +1,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170d0f);--ink:light-dark(#1d1315,#f6ecec);--soft:light-dark(#6b5a5d,#bba9ab);--line:light-dark(#e6dcdd,#3a2a2d);--red:#a11a2f;--link:light-dark(#a11a2f,#ff97a5);--tint:light-dark(#f8eeee,#27171a);--ok:light-dark(#8a5300,#ffc860)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow-x:clip}
-.top,main,footer{padding-inline:max(5vw,16px)}
+.top,main,footer{padding-inline:max(5vw,16px,(100% - 1200px)/2)}
 .top{background:var(--red);color:#fff;padding-block:12px 28px}
 .top nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}
 .top a{color:#fff;text-decoration:none;line-height:44px}.top a:hover{text-decoration:underline}
@@ -15,7 +15,7 @@ input,select{border:1px solid var(--soft);padding:6px 12px;background:var(--bg);
 :focus-visible{outline:3px solid #ffc860;outline-offset:2px}
 /* نقش السدو الكويتي */
 .sadu{height:36px;background:#1d1315 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath fill='%23fff' d='M0 0h72L54 18 36 0 18 18zM0 36h72L54 18 36 36 18 18z'/%3E%3Cpath fill='%23a11a2f' d='M36 6l12 12-12 12-12-12zM0 6l12 12L0 30zM72 6v24L60 18z'/%3E%3Cpath fill='%23ffc860' d='M36 13l5 5-5 5-5-5zM0 13l5 5-5 5zM72 13v10l-5-5z'/%3E%3C/svg%3E") center/72px 36px repeat-x}
-main{max-width:1320px;margin:auto;padding-bottom:56px;min-height:50vh}
+main{padding-bottom:56px;min-height:50vh}
 a{color:var(--link)}
 .grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .grades a{background:var(--tint);color:var(--ink);text-decoration:none;padding:16px;border-radius:6px;font-weight:600}
