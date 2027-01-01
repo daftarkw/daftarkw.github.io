@@ -28,7 +28,7 @@ try {
   $("h").textContent = name;
   $("back").href = `./#${d.gradeId}/${encodeURIComponent(d.subject)}`;
   $("pdf").href = `solutions/${book}-${at}.pdf`;
-  $("lessons").innerHTML = d.lessons.map((l, i) => `<a href="?b=${book}&l=${i + 1}"${i + 1 === at ? ' aria-current="page"' : ""}>${math(l.title)}</a>`).join("");
+  $("lessons").innerHTML = d.lessons.map((l, i) => `<a href="?b=${book}&l=${i + 1}"${i + 1 === at ? ' aria-current="page"' : ""}><span>${math(l.title)}</span></a>`).join("");
   $("view").innerHTML = `<h2><span>${math(lesson.title)}</span><small>${name}</small></h2><div class="cols">${lesson.parts.map((p) => `${p.head ? `<h3>${math(p.head)}</h3>` : ""}${p.items.map(([num, ...rows]) => `<div class="q">${num ? `<b>${math(num)}</b>` : ""}<div>${rows.map((s) => `<p>${math(s)}</p>`).join("")}</div></div>`).join("")}`).join("")}</div>`;
 } catch (err) {
   console.error(err);
