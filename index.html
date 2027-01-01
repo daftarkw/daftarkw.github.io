@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر كو</title>
+<meta name="description" content="كتب المناهج الكويتية لكل الصفوف مع الحلول وأوراق العمل والاختبارات والتدريبات.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <nav><a class="brand" href="#">دفتر كو</a><a href="practice.html">تدريبات الرياضيات</a></nav>
+  <div id="hero">
+    <h1>كل كتب المنهج الكويتي مع الحلول وأوراق العمل</h1>
+    <p>اختر صفك، أو ابحث عن مادة أو اختبار.</p>
+  </div>
+  <form role="search" onsubmit="return false">
+    <label for="q" class="hide">بحث</label>
+    <input id="q" type="search" placeholder="مثال: رياضيات تاسع" autocomplete="off">
+  </form>
+</header>
+<div class="sadu" aria-hidden="true"></div>
+<main id="view" aria-live="polite"><p>جارٍ التحميل…</p></main>
+<footer>
+  <p>موقع غير رسمي. الكتب والملفات ملك <a href="https://elibrary.moe.edu.kw/">المكتبة الإلكترونية لوزارة التربية</a> وتُفتح من موقعها مباشرة. <span id="updated"></span></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

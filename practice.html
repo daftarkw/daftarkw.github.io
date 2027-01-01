@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريبات الرياضيات - دفتر كو</title>
+<meta name="description" content="أوراق تدريب رياضيات من الصف الأول إلى الثاني عشر مع الحل خطوة بخطوة، جاهزة للطباعة.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <nav><a class="brand" href="./">دفتر كو</a><a href="./">الكتب وأوراق العمل</a></nav>
+  <h1>تدريبات الرياضيات مع الحل</h1>
+  <p>حل الورقة أولاً، ثم افتح خطوات كل سؤال لتتأكد من إجابتك.</p>
+</header>
+<div class="sadu" aria-hidden="true"></div>
+<main>
+  <div class="controls">
+    <label>الصف<select id="grade"></select></label>
+    <label>الموضوع<select id="topic"></select></label>
+    <button id="new" type="button">ورقة جديدة</button>
+    <button id="print" type="button">طباعة بدون الحل</button>
+    <button id="printAll" type="button">طباعة مع الحل</button>
+  </div>
+  <h2 id="title"></h2>
+  <ol id="sheet" class="sheet"></ol>
+</main>
+<footer><p>موقع غير رسمي. هذه التدريبات من إعداد الموقع وليست من وزارة التربية.</p></footer>
+<script type="module">
+import { topics, rng } from "./topics.js";
+const NAMES = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/\^(\([^)]+\)|\d+)/g, "<sup>$1</sup>").replace(/_(\d+)/g, "<sub>$1</sub>");
+
+$("grade").innerHTML = NAMES.map((n, i) => `<option value="${i + 1}">الصف ${n}</option>`).join("");
+const wanted = new URLSearchParams(location.search).get("grade");
+if (NAMES[wanted - 1]) $("grade").value = wanted;
+
+const inGrade = () => topics.filter((t) => t.grade === +$("grade").value);
+function newSheet() {
+  const t = inGrade()[$("topic").value], r = rng(Math.floor(Math.random() * 2 ** 31)), seen = new Map();
+  // الصفوف الأولى أسئلتها محدودة، فنمنع التكرار بعدد محاولات محدود
+  for (let i = 0; i < 200 && seen.size < 10; i++) { const x = t.make(r); seen.set(x.q, x); }
+  $("title").textContent = `${t.name} - الصف ${NAMES[t.grade - 1]}`;
+  $("sheet").innerHTML = [...seen.values()].map((x) => `<li><p class="m">${esc(x.q)}</p><details><summary>الحل</summary>${x.steps.map((s, i) => `<div>${i === x.steps.length - 1 ? `<strong>${esc(s)}</strong>` : esc(s)}</div>`).join("")}</details></li>`).join("");
+}
+function fillTopics() { $("topic").innerHTML = inGrade().map((t, i) => `<option value="${i}">${t.name}</option>`).join(""); newSheet(); }
+function printSheet(answers) {
+  const all = [...document.querySelectorAll("details")], open = all.map((d) => d.open);
+  all.forEach((d) => (d.open = answers));
+  document.body.classList.toggle("answers", answers);
+  addEventListener("afterprint", () => all.forEach((d, i) => (d.open = open[i])), { once: true });
+  print();
+}
+$("grade").onchange = fillTopics;
+$("topic").onchange = $("new").onclick = newSheet;
+$("print").onclick = () => printSheet(false);
+$("printAll").onclick = () => printSheet(true);
+fillTopics();
+</script>
+</body>
+</html>

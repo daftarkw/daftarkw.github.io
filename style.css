@@ -1,0 +1,40 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170d0f);--ink:light-dark(#1d1315,#f6ecec);--soft:light-dark(#6b5a5d,#bba9ab);--line:light-dark(#e6dcdd,#3a2a2d);--red:#a11a2f;--link:light-dark(#a11a2f,#ff97a5);--tint:light-dark(#f8eeee,#27171a);--ok:light-dark(#8a5300,#ffc860)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+.top,main,footer{padding-inline:max(5vw,16px)}
+.top{background:var(--red);color:#fff;padding-block:12px 28px}
+.top nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}
+.top a{color:#fff;text-decoration:none;line-height:44px}.top a:hover{text-decoration:underline}
+.brand{font-weight:800;font-size:19px}
+h1{font-size:clamp(28px,4.8vw,48px);line-height:1.4;font-weight:800;max-width:17em;margin:28px 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+.top p{margin:0 0 20px}
+input,select,button{font:inherit;min-height:44px;border-radius:6px}
+input,select{border:1px solid var(--soft);padding:6px 12px;background:var(--bg);color:var(--ink)}
+#q{width:min(100%,560px);border:0;min-height:52px}
+:focus-visible{outline:3px solid #ffc860;outline-offset:2px}
+/* نقش السدو الكويتي */
+.sadu{height:36px;background:#1d1315 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath fill='%23fff' d='M0 0h72L54 18 36 0 18 18zM0 36h72L54 18 36 36 18 18z'/%3E%3Cpath fill='%23a11a2f' d='M36 6l12 12-12 12-12-12zM0 6l12 12L0 30zM72 6v24L60 18z'/%3E%3Cpath fill='%23ffc860' d='M36 13l5 5-5 5-5-5zM0 13l5 5-5 5zM72 13v10l-5-5z'/%3E%3C/svg%3E") center/72px 36px repeat-x}
+main{max-width:1320px;margin:auto;padding-bottom:56px;min-height:50vh}
+a{color:var(--link)}
+.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grades a{background:var(--tint);color:var(--ink);text-decoration:none;padding:16px;border-radius:6px;font-weight:600}
+.grades b{display:block;font-size:44px;line-height:1.15;color:var(--link);font-weight:800}
+.grades small{color:var(--soft);font-weight:400}
+.grades a:hover,.chips a:hover{background:var(--red);color:#fff}.grades a:hover :is(b,small){color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a,.chips button{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:0;border-radius:6px;background:var(--tint);color:var(--ink);text-decoration:none;cursor:pointer}
+.chips [aria-current],.chips [aria-pressed=true]{background:var(--red);color:#fff;font-weight:600}
+.files{list-style:none;margin:0;padding:0}
+.files a{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.files a:hover{background:var(--tint)}.files span{flex:1 1 240px}.files small{color:var(--soft)}.files .ok{color:var(--ok);font-weight:600}
+.back{display:inline-block;line-height:44px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--soft);font-size:14px}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-block:24px}.controls label{display:grid;gap:4px;flex:1 1 250px}
+.controls button{background:var(--red);color:#fff;border:0;padding:6px 18px;cursor:pointer;font-weight:600}
+.sheet{padding-inline-start:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 48px}
+.sheet li{padding-block:8px 30px;border-bottom:1px solid var(--line)}.sheet li::marker{font-weight:800;color:var(--link)}
+.sheet p{margin:0}.sheet .m,.sheet details div{direction:ltr;unicode-bidi:isolate;text-align:right}.sheet .m{font-size:20px}
+summary{cursor:pointer;color:var(--link);line-height:44px}
+@media print{:root{color-scheme:light}.top,.sadu,footer,.controls,summary,.noprint{display:none}.sheet{grid-template-columns:1fr 1fr}.sheet li{break-inside:avoid;padding-bottom:60px}body.answers .sheet li{padding-bottom:10px}}
