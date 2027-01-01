@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تدريبات الرياضيات - دفتر كو</title>
 <meta name="description" content="أوراق تدريب رياضيات من الصف الأول إلى الثاني عشر مع الحل خطوة بخطوة، جاهزة للطباعة.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,8 +29,12 @@
 <footer><p>موقع غير رسمي. هذه التدريبات من إعداد الموقع وليست من وزارة التربية.</p></footer>
 <script type="module">
 import { topics, rng } from "./topics.js";
+import { math } from "./math.js";
 const NAMES = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر"];
 const $ = (id) => document.getElementById(id);
+// كتب الوزارة من الأول إلى التاسع رموزها عربية، ومن العاشر لاتينية
+const arabic = (s) => math(s.replace(/GCF/g, "ع.م.أ").replace(/LCM/g, "م.م.أ").replace(/R (\d)/, "الباقي $1").replace(/,/g, "،").replace(/\?/g, "؟").replace(/ \/ /g, " ÷ ")
+  .replace(/√(\d+)/g, "√{$1}").replace(/(-?)(\d+)\/(\d+)/g, "$1{$2/$3}").replace(/x/g, "س").replace(/c/g, "ج").replace(/A(?=\()/, "أ").replace(/B(?=\()/, "ب").replace(/m/g, "م").replace(/²/g, "^2"));
 const esc = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/\^(\([^)]+\)|\d+)/g, "<sup>$1</sup>").replace(/_(\d+)/g, "<sub>$1</sub>");
 
 $("grade").innerHTML = NAMES.map((n, i) => `<option value="${i + 1}">الصف ${n}</option>`).join("");
@@ -42,8 +46,10 @@ function newSheet() {
   const t = inGrade()[$("topic").value], r = rng(Math.floor(Math.random() * 2 ** 31)), seen = new Map();
   // الصفوف الأولى أسئلتها محدودة، فنمنع التكرار بعدد محاولات محدود
   for (let i = 0; i < 200 && seen.size < 10; i++) { const x = t.make(r); seen.set(x.q, x); }
+  const show = t.grade <= 9 ? arabic : esc;
+  $("sheet").classList.toggle("ar", t.grade <= 9);
   $("title").textContent = `${t.name} - الصف ${NAMES[t.grade - 1]}`;
-  $("sheet").innerHTML = [...seen.values()].map((x) => `<li><p class="m">${esc(x.q)}</p><details><summary>الحل</summary>${x.steps.map((s, i) => `<div>${i === x.steps.length - 1 ? `<strong>${esc(s)}</strong>` : esc(s)}</div>`).join("")}</details></li>`).join("");
+  $("sheet").innerHTML = [...seen.values()].map((x) => `<li><p class="m">${show(x.q)}</p><details><summary>الحل</summary>${x.steps.map((s, i) => `<div>${i === x.steps.length - 1 ? `<strong>${show(s)}</strong>` : show(s)}</div>`).join("")}</details></li>`).join("");
 }
 function fillTopics() { $("topic").innerHTML = inGrade().map((t, i) => `<option value="${i}">${t.name}</option>`).join(""); newSheet(); }
 function printSheet(answers) {

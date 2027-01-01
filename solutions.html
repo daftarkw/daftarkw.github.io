@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حلول الكتاب - دفتر كو</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sol">
+<header class="top">
+  <nav><a class="brand" href="./">دفتر كو</a><a id="back" href="./">كل الصفوف</a></nav>
+  <h1 id="h">حلول الكتاب</h1>
+</header>
+<div class="sadu" aria-hidden="true"></div>
+<main><nav id="lessons" class="chips" aria-label="الدروس"></nav><p class="controls"><a id="pdf" class="btn" download>تحميل حل الدرس PDF</a></p><article id="view"></article></main>
+<script type="module">
+import { math } from "./math.js";
+const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
+const book = params.get("b") ?? "", n = Number(params.get("l") ?? 1);
+try {
+  if (!/^[a-z]+-\d+$/.test(book)) throw new Error("كتاب غير معروف");
+  const r = await fetch(`solutions/${book}.json`);
+  if (!r.ok) throw new Error(r.status);
+  const d = await r.json(), lesson = d.lessons[n - 1] ?? d.lessons[0], at = d.lessons.indexOf(lesson) + 1;
+  const name = `حل ${d.subject}، الصف ${d.grade}، ${d.term}`;
+  document.title = `${lesson.title} - ${name}`;
+  $("h").textContent = name;
+  $("back").href = `./#${d.gradeId}/${encodeURIComponent(d.subject)}`;
+  $("pdf").href = `solutions/${book}-${at}.pdf`;
+  $("lessons").innerHTML = d.lessons.map((l, i) => `<a href="?b=${book}&l=${i + 1}"${i + 1 === at ? ' aria-current="page"' : ""}>${math(l.title)}</a>`).join("");
+  $("view").innerHTML = `<h2><span>${math(lesson.title)}</span><small>${name}</small></h2><div class="cols">${lesson.parts.map((p) => `${p.head ? `<h3>${math(p.head)}</h3>` : ""}${p.items.map(([num, ...rows]) => `<div class="q">${num ? `<b>${math(num)}</b>` : ""}<div>${rows.map((s) => `<p>${math(s)}</p>`).join("")}</div></div>`).join("")}`).join("")}</div>`;
+} catch (err) {
+  console.error(err);
+  $("view").innerHTML = '<h2>تعذّر فتح الحل</h2><p><a href="./">ارجع للصفحة الرئيسية واختر الصف والمادة</a></p>';
+}
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

@@ -36,5 +36,17 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--soft);fon
 .sheet{padding-inline-start:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 48px}
 .sheet li{padding-block:8px 30px;border-bottom:1px solid var(--line)}.sheet li::marker{font-weight:800;color:var(--link)}
 .sheet p{margin:0}.sheet .m,.sheet details div{direction:ltr;unicode-bidi:isolate;text-align:right}.sheet .m{font-size:20px}
+.sheet.ar :is(.m,details div){direction:rtl}
 summary{cursor:pointer;color:var(--link);line-height:44px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+.sol h2 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.cols{columns:3 300px;column-gap:28px}.cols h3{break-after:avoid;margin:0 0 6px;color:var(--link)}.q{display:flex;gap:10px;margin-bottom:12px}.q>b{color:var(--link)}.q p{margin:0 0 4px;break-inside:avoid}
+.x{white-space:nowrap}.t{display:inline-block}.n{direction:ltr}.bar{border-top:1px solid;line-height:1;display:inline-block}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.25;font-size:.9em;margin-inline:2px}.fr>span+span{border-top:1px solid}
+.rt{display:inline-block;position:relative;padding-inline-start:.62em}.rt>svg{position:absolute;inset-block:.1em 0;inset-inline-start:0;width:.62em;height:calc(100% - .1em);fill:none;stroke:currentColor}.rt>span{display:inline-block;border-top:1px solid;margin-top:.1em;padding-inline:2px;line-height:1.35}
+.x,.nl{font-family:"Noto Naskh Arabic",Alexandria,serif}.x{font-size:1.12em}.x .x{font-size:1em}.pi{font-family:"Times New Roman",serif}
+.nl{display:inline-block;width:130px;vertical-align:middle;font-size:9px;fill:currentColor}
+sup{line-height:0;font-size:.7em}
 @media print{:root{color-scheme:light}.top,.sadu,footer,.controls,summary,.noprint{display:none}.sheet{grid-template-columns:1fr 1fr}.sheet li{break-inside:avoid;padding-bottom:60px}body.answers .sheet li{padding-bottom:10px}}
+
+@media print{@page{size:A4;margin:8mm}body.sol{font-size:9pt;line-height:1.35}.sol .chips{display:none}.sol main{padding:0}.sol h2{margin:0 0 3mm;font-size:13pt;border-bottom:1pt solid;display:flex;justify-content:space-between;align-items:baseline}.sol h2 small{font-size:9pt}.cols{columns:3;column-gap:6mm;column-rule:.5pt solid #bbb}.cols h3{font-size:10pt;margin-bottom:1mm}.q{gap:2mm;margin-bottom:1.6mm}.q p{margin-bottom:.5mm}.nl{width:30mm}}
